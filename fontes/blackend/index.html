@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrega Já Pizzaria</title>
+  <meta name="description" content="Entrega Já Pizzaria - cardápio premium, acompanhamento e carrinho interativo." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="brand" aria-label="Entrega Já Pizzaria">
+        <span class="brand__name">Entrega Já</span>
+      </a>
+
+      <nav class="nav nav--desktop" aria-label="Navegação principal">
+        <a href="#cardapio">Cardápio</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn btn--ghost desktop-only" id="loginBtn" type="button">
+          <span class="icon" data-icon="user"></span>
+          Login
+        </button>
+
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Abrir carrinho">
+          <span class="icon" data-icon="cart"></span>
+          <span class="cart-btn__badge" id="cartCount" style="display:none">0</span>
+        </button>
+
+        <button class="menu-btn mobile-only" id="menuBtn" type="button" aria-label="Abrir menu">
+          <span class="icon" data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="container mobile-menu__inner">
+        <a href="#cardapio" class="mobile-menu__link">Cardápio</a>
+        <button class="btn btn--solid mobile-menu__login" id="mobileLoginBtn" type="button">
+          <span class="icon" data-icon="user"></span>
+          Área do cliente
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1>A Pizza que <span>Chega Já.</span></h1>
+          <p>
+            Ingredientes artesanais, massa de fermentação lenta e a entrega mais rápida da cidade.
+            Minimalista no visual, máxima no sabor.
+          </p>
+          <div class="hero__actions">
+            <a href="#cardapio" class="btn btn--solid">Pedir agora <span class="icon" data-icon="arrow-right"></span></a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__glow"></div>
+          <img
+            src="https://images.unsplash.com/photo-1643995529761-20311e27cd88?auto=format&fit=crop&w=1200&q=80"
+            alt="Pizza artesanal"
+            class="hero__image"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80';"
+          />
+        </div>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true"></div>
+    </section>
+
+    <section class="section section--menu" id="cardapio">
+      <div class="container">
+        <div class="section__heading">
+          <h2>Nosso Cardápio</h2>
+          <div class="section__line"></div>
+          <p>Escolha entre pizzas artesanais, combos, adicionais e bebidas.</p>
+        </div>
+
+        <div class="tabs" id="categoryTabs"></div>
+        <div class="grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contato">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand brand--footer">
+            <span class="brand__name">Entrega Já</span>
+          </div>
+          <p class="footer-text">
+            Sabor inigualável, rapidez absoluta. Redefinindo a experiência de delivery com minimalismo e qualidade artesanal.
+          </p>
+        </div>
+
+        <div>
+          <h3>Menu rápido</h3>
+          <ul class="footer-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#cardapio">Cardápio</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="floating-cart" id="floatingCartBtn" type="button" aria-label="Abrir carrinho">
+    <span class="icon" data-icon="cart"></span>
+    <span id="floatingCartCount" style="display:none">0</span>
+  </button>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer__overlay" id="cartOverlay"></div>
+    <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-label="Carrinho">
+      <div class="cart-drawer__header">
+        <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Fechar carrinho">
+          <span class="icon" data-icon="x"></span>
+        </button>
+        <div class="drawer-tabs">
+          <button class="drawer-tab drawer-tab--active" data-drawer-tab="cart" type="button">Carrinho</button>
+          <button class="drawer-tab" data-drawer-tab="orders" type="button">Meus Pedidos</button>
+        </div>
+      </div>
+
+      <div class="drawer-pane" id="drawerCart">
+        <div class="cart-drawer__content" id="cartItems"></div>
+        <div class="cart-drawer__footer">
+          <div class="summary">
+            <div><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+            <div><span>Taxa de entrega</span><strong id="deliveryFee">R$ 0,00</strong></div>
+            <div class="summary__total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+          </div>
+          <button class="btn btn--solid btn--full" id="checkoutBtn" type="button">Finalizar pedido</button>
+        </div>
+      </div>
+
+      <div class="drawer-pane drawer-pane--hidden" id="drawerOrders">
+        <div class="orders-list" id="ordersList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="checkout-modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Finalizar pedido">
+    <div class="checkout-modal__overlay" id="checkoutOverlay"></div>
+    <div class="checkout-modal__panel">
+      <button class="icon-btn checkout-modal__close" id="closeCheckoutBtn" type="button" aria-label="Fechar">
+        <span class="icon" data-icon="x"></span>
+      </button>
+
+      <div class="checkout-screen" id="checkoutScreenForm">
+        <div class="checkout-modal__header">
+          <h2>Finalizar Pedido</h2>
+          <p>Preencha os dados de entrega e pagamento</p>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" novalidate>
+
+          <div class="checkout-section">
+            <h3 class="checkout-section__title">Endereço de entrega</h3>
+            <div class="checkout-fields">
+              <div class="checkout-field checkout-field--wide">
+                <label for="chkStreet">Rua / Avenida</label>
+                <input type="text" id="chkStreet" placeholder="Rua das Pizzas" required />
+              </div>
+              <div class="checkout-field">
+                <label for="chkNumber">Número</label>
+                <input type="text" id="chkNumber" placeholder="123" required />
+              </div>
+              <div class="checkout-field">
+                <label for="chkComplement">Complemento</label>
+                <input type="text" id="chkComplement" placeholder="Apto, casa..." />
+              </div>
+              <div class="checkout-field checkout-field--wide">
+                <label for="chkNeighborhood">Bairro</label>
+                <input type="text" id="chkNeighborhood" placeholder="Setor Central" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h3 class="checkout-section__title">Forma de pagamento</h3>
+            <div class="payment-tabs">
+              <button type="button" class="payment-tab payment-tab--active" data-tab="pix">
+                <span class="payment-tab__icon">◈</span>
+                <span>PIX</span>
+              </button>
+              <button type="button" class="payment-tab" data-tab="credit">
+                <span class="payment-tab__icon">▣</span>
+                <span>Crédito</span>
+              </button>
+            </div>
+
+            <div class="payment-content" id="payPix">
+              <div class="pix-box">
+                <div class="pix-info">
+                  <p class="pix-label">Chave PIX</p>
+                  <div class="pix-key-row">
+                    <span class="pix-key" id="pixKeyText">entregaja@pizzaria.com.br</span>
+                    <button type="button" class="pix-copy-btn" id="pixCopyBtn">Copiar</button>
+                  </div>
+                  <p class="pix-note">Após o pagamento, clique em <strong>Confirmar pagamento</strong>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="payment-content" id="payCreditCard" hidden>
+              <div class="card-fields">
+                <div class="checkout-field checkout-field--wide">
+                  <label for="cardName">Nome no cartão</label>
+                  <input type="text" id="cardName" placeholder="JOÃO A SILVA" autocomplete="cc-name" />
+                </div>
+                <div class="checkout-field checkout-field--wide">
+                  <label for="cardNumber">Número do cartão</label>
+                  <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number" />
+                </div>
+                <div class="checkout-field">
+                  <label for="cardExpiry">Validade</label>
+                  <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" />
+                </div>
+                <div class="checkout-field">
+                  <label for="cardCvv">CVV</label>
+                  <input type="text" id="cardCvv" placeholder="123" maxlength="4" autocomplete="cc-csc" />
+                </div>
+                <div class="checkout-field checkout-field--wide">
+                  <label for="cardInstallments">Parcelas</label>
+                  <select id="cardInstallments">
+                    <option value="1">1× sem juros</option>
+                    <option value="2">2× sem juros</option>
+                    <option value="3">3× sem juros</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-section checkout-summary-box">
+            <div class="checkout-summary-row"><span>Subtotal</span><strong id="chkSubtotal">R$ 0,00</strong></div>
+            <div class="checkout-summary-row"><span>Entrega</span><strong id="chkFee">R$ 0,00</strong></div>
+            <div class="checkout-summary-row checkout-summary-row--total"><span>Total</span><strong id="chkTotal">R$ 0,00</strong></div>
+          </div>
+
+          <div class="auth-error" id="checkoutError"></div>
+          <button class="btn btn--solid btn--full" type="submit" id="confirmOrderBtn">Confirmar pedido →</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tracking-modal" id="trackingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Acompanhar pedido">
+    <div class="tracking-modal__overlay"></div>
+    <div class="tracking-modal__panel">
+
+      <div class="tracking-modal__header">
+        <div>
+          <p class="tracking-order-num" id="trackOrderNum">Pedido #0000</p>
+          <h2>Acompanhe seu pedido</h2>
+        </div>
+        <div class="status-pill" id="trackStatusPill">
+          <span class="dot"></span>
+          <span id="trackStatusText">Recebido</span>
+        </div>
+      </div>
+
+      <div class="tracking-eta">
+        <span class="tracking-eta__label">Previsão de entrega</span>
+        <span class="tracking-eta__value" id="trackEta">25 – 35 min</span>
+      </div>
+
+      <div class="timeline" aria-label="Status do pedido">
+        <div class="timeline__bar"></div>
+        <div class="timeline__bar timeline__bar--active" id="trackProgressBar"></div>
+        <div class="timeline__steps" id="trackSteps">
+          <div class="step step--done" data-step="0"><span></span><p>Pedido recebido</p></div>
+          <div class="step" data-step="1"><span></span><p>Em preparo</p></div>
+          <div class="step" data-step="2"><span></span><p>No forno</p></div>
+          <div class="step" data-step="3"><span></span><p>Em entrega</p></div>
+          <div class="step" data-step="4"><span></span><p>Entregue!</p></div>
+        </div>
+      </div>
+
+      <button class="btn btn--ghost btn--full" id="closeTrackingBtn" type="button" style="margin-top:8px;">Fechar acompanhamento</button>
+    </div>
+  </div>
+
+  <div class="login-modal" id="loginModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Área do cliente">
+    <div class="login-modal__overlay" id="loginOverlay"></div>
+    <div class="login-modal__panel">
+
+      <button class="icon-btn login-modal__close" id="closeLoginBtn" type="button" aria-label="Fechar">
+        <span class="icon" data-icon="x"></span>
+      </button>
+
+      <div class="auth-screen" id="screenLogin">
+        <div class="login-modal__header">
+          <div class="brand"><span class="brand__name">Entrega Já</span></div>
+          <p>Acesse sua conta</p>
+        </div>
+        <div class="auth-error" id="loginError"></div>
+        <form class="login-modal__form" id="loginForm" novalidate>
+          <div class="login-field">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required autocomplete="email" />
+          </div>
+          <div class="login-field">
+            <label for="loginPassword">Senha</label>
+            <input type="password" id="loginPassword" required autocomplete="current-password" />
+          </div>
+          <button class="btn btn--solid btn--full" type="submit">Entrar →</button>
+        </form>
+        <p class="login-modal__footer"><button type="button" class="auth-link" id="goToRegister">Criar conta</button></p>
+      </div>
+
+      <div class="auth-screen" id="screenRegister" hidden>
+        <div class="login-modal__header">
+          <div class="brand"><span class="brand__name">Entrega Já</span></div>
+          <p>Crie sua conta</p>
+        </div>
+        <div class="auth-error" id="registerError"></div>
+        <form class="login-modal__form" id="registerForm" novalidate>
+          <div class="login-field">
+            <label for="regName">Nome completo</label>
+            <input type="text" id="regName" required autocomplete="name" />
+          </div>
+          <div class="login-field">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" required autocomplete="email" />
+          </div>
+          <div class="login-field">
+            <label for="regPhone">Telefone</label>
+            <input type="tel" id="regPhone" autocomplete="tel" />
+          </div>
+          <div class="login-field">
+            <label for="regPassword">Senha</label>
+            <input type="password" id="regPassword" required autocomplete="new-password" />
+          </div>
+          <div class="login-field">
+            <label for="regConfirm">Confirmar senha</label>
+            <input type="password" id="regConfirm" required autocomplete="new-password" />
+          </div>
+          <button class="btn btn--solid btn--full" type="submit">Criar conta →</button>
+        </form>
+        <p class="login-modal__footer"><button type="button" class="auth-link" id="goToLogin">Entrar</button></p>
+      </div>
+
+      <div class="auth-screen" id="screenLoggedIn" hidden>
+        <div class="login-modal__header">
+          <div class="brand"><span class="brand__name">Entrega Já</span></div>
+          <p id="loggedInGreeting">Bem-vindo(a)!</p>
+        </div>
+        <div class="logged-in-menu">
+          <button type="button" class="logged-menu-item logged-menu-item--danger" id="logoutBtn">
+            Sair da conta
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
